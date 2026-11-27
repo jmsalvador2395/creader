@@ -5,7 +5,6 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from app.core.db.base import Base
 from app.core.config import settings
 import app.library.models  # noqa: F401
-import app.remote_fs.models  # noqa: F401
 
 if settings.DB_SOURCE == 'postgres':
     DATABASE_URL = (

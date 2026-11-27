@@ -70,7 +70,7 @@ def get_file_list(target, img=None):
         path = Path(f).relative_to(settings.BROWSER_ROOT)
         width, height = img.size
         return {
-            'container': container,
+            'container': path,
             'name': f.name, 
             'w': width, 
             'h': height,

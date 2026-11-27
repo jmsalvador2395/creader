@@ -7,6 +7,65 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db.base import Base
 
+# class Series(Base):
+#     series_id: Mapped[uuid.UUID] = mapped_column(
+#         primary_key=True, 
+#         default=uuid.uuid4
+#     )
+#     title: Mapped[str]
+#     date_created: Mapped[datetime] = mapped_column(server_default=func.now())
+
+# class MediaItem(Base):
+#     media_item_id: Mapped[uuid.UUID] = mapped_column(
+#         primary_key=True, 
+#         default=uuid.uuid4
+#     )
+#     series_id: Mapped[Optional[uuid.UUID]] = mapped_column(
+#         primary_key=True,
+#         default=uuid.uuid4
+#     )
+#     series_index: Mapped[Optional[str]]
+#     title: Mapped[str]
+
+# class Page(Base):
+#     __tablename__ = "page"
+#     page_id: Mapped[uuid.UUID] = mapped_column(
+#         primary_key=True, 
+#         default=uuid.uuid4
+#     )
+#     media_item_id: Mapped[uuid.UUID] = mapped_column(
+#         ForeignKey("media_item.media_item_id", ondelete="CASCADE", onupdate="CASCADE"),
+#     )
+#     page_number: Mapped[int]
+
+#     file_id: Mapped[uuid.UUID] = mapped_column(
+#         ForeignKey("file.file_id", ondelete="CASCADE", onupdate="CASCADE")
+#     )
+#     entry_name: Mapped[Optional[str]]
+
+# class SeriesTag(Base):
+#     __tablename__ = "series_tag"
+
+#     series_id: Mapped[uuid.UUID] = mapped_column(
+#         ForeignKey("series.id", ondelete="CASCADE", onupdate="CASCADE"), primary_key=True
+#     )
+#     tag_id: Mapped[int] = mapped_column(
+#         ForeignKey("taglist.id", ondelete="CASCADE", onupdate="CASCADE"), primary_key=True
+#     )
+#     date_created: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+# class MediaItemTag(Base):
+#     __tablename__ = "media_item_tag"
+
+#     media_item_id: Mapped[uuid.UUID] = mapped_column(
+#         ForeignKey("media_item.media_item_id", ondelete="CASCADE", onupdate="CASCADE"), primary_key=True
+#     )
+#     tag_id: Mapped[int] = mapped_column(
+#         ForeignKey("taglist.id", ondelete="CASCADE", onupdate="CASCADE"), primary_key=True
+#     )
+#     date_created: Mapped[datetime] = mapped_column(server_default=func.now())
+
 
 class Group(Base):
     __tablename__ = "group"
